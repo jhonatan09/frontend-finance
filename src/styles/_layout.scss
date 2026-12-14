@@ -1,0 +1,308 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+// Estrutura principal
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  background: $color-background;
+}
+
+// Sidebar
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  width: $sidebar-width;
+  height: 100vh;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  padding: 28px 18px 20px;
+  color: $color-white;
+  background: $color-sidebar;
+}
+
+.sidebar-brand {
+  @include flex-between(12px);
+
+  justify-content: flex-start;
+  padding: 0 8px;
+  margin-bottom: 46px;
+
+  h1 {
+    margin: 0 0 4px;
+    color: $color-white;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+
+  span {
+    color: $color-sidebar-muted;
+    font-size: 11px;
+  }
+}
+
+.brand-symbol {
+  @include flex-center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  color: $color-white;
+  background: $color-primary;
+  border-radius: $radius-md;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-section-title {
+  padding: 0 12px;
+  margin-bottom: 12px;
+  color: $color-text-secondary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+  color: $color-sidebar-text;
+  border-radius: $radius-sm + 2px;
+  font-size: 13px;
+  font-weight: 550;
+  transition:
+    background $transition-fast,
+    color $transition-fast;
+
+  &:hover {
+    color: $color-white;
+    background: $color-sidebar-hover;
+  }
+
+  &.active {
+    color: $color-white;
+    background: $color-sidebar-active;
+
+    .nav-indicator {
+      background: $color-primary-light;
+    }
+  }
+}
+
+.nav-indicator {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: $color-text-secondary;
+  border-radius: $radius-full;
+}
+
+// Usuário e logout
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba($color-white, 0.1);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 18px;
+  padding: 0 4px;
+}
+
+.user-avatar {
+  @include flex-center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: #dbeafe;
+  background: $color-sidebar-avatar;
+  border-radius: $radius-full;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    color: $color-white;
+    font-size: 12px;
+  }
+
+  span {
+    color: $color-sidebar-muted;
+    font-size: 10px;
+  }
+}
+
+.logout-button {
+  @include button-base(transparent, $color-sidebar-text, $color-sidebar-hover);
+
+  width: 100%;
+  min-height: auto;
+  padding: 11px;
+  border: 1px solid rgba($color-white, 0.15);
+  font-size: 12px;
+
+  &:hover:not(:disabled) {
+    color: $color-white;
+  }
+}
+
+// Cabeçalho e conteúdo
+
+.app-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-header {
+  @include flex-between(20px);
+
+  min-height: $header-height;
+  padding: 20px 36px;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  h2 {
+    margin: 5px 0 0;
+    color: $color-text;
+    font-size: 21px;
+    font-weight: 650;
+  }
+}
+
+.header-context {
+  color: $color-text-secondary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header-user {
+  color: $color-text-secondary;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1500px;
+  padding: 32px 36px;
+  margin: 0 auto;
+}
+
+// Responsividade
+
+@include respond-to(tablet) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .app-header {
+    padding-inline: 24px;
+  }
+
+  .app-content {
+    padding: 24px;
+  }
+}
+
+@include respond-to(mobile) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 16px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 20px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-section-title {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .nav-link {
+    min-height: 40px;
+    flex: 1;
+    justify-content: center;
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  .sidebar-bottom {
+    @include flex-between(12px);
+
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .sidebar-user {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .logout-button {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .app-header {
+    min-height: 72px;
+    padding: 16px 20px;
+
+    h2 {
+      font-size: 18px;
+    }
+  }
+
+  .header-user {
+    font-size: 11px;
+  }
+
+  .app-content {
+    padding: 20px 16px;
+  }
+}

@@ -1,0 +1,107 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.auth-page {
+  @include flex-center;
+
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(
+    135deg,
+    $color-surface-muted 0%,
+    $color-background 100%
+  );
+}
+
+.auth-card {
+  @include surface-card(36px, $radius-lg, $shadow-auth);
+
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-header {
+  margin-bottom: 36px;
+  text-align: center;
+
+  h1 {
+    margin-bottom: 6px;
+    color: $color-primary;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 13px;
+  }
+}
+
+.auth-form-header {
+  margin-bottom: 26px;
+
+  h2 {
+    margin-bottom: 7px;
+    color: $color-text;
+    font-size: 23px;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 14px;
+  }
+}
+
+.auth-button {
+  @include button-base;
+
+  width: 100%;
+  padding: 12px 18px;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 13px;
+  }
+
+  a {
+    color: $color-primary;
+    font-weight: 650;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.auth-success {
+  text-align: center;
+
+  h2 {
+    margin-bottom: 12px;
+    color: $color-success;
+    font-size: 22px;
+  }
+
+  p {
+    margin-bottom: 24px;
+    color: $color-text-secondary;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+@include respond-to(mobile) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+}

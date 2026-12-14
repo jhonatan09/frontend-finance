@@ -1,0 +1,420 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+// Página de transações
+
+.transactions-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  .transactions-new-button {
+    @include button-base($color-primary, $color-white, $color-primary-dark);
+
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: $radius-md;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba($color-primary, 0.15);
+  }
+}
+
+// Filtros
+
+.transactions-filters {
+  @include surface-card(20px);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+
+  .form-group {
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+.transactions-filter-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.transactions-filter-button {
+  @include button-base;
+
+  padding-inline: 20px;
+}
+
+.transactions-clear-button {
+  min-height: 44px;
+  padding: 0 16px;
+  color: $color-text-secondary;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $color-background;
+  }
+}
+
+// Histórico e tabela
+
+.transactions-section {
+  @include surface-card(25px);
+
+  min-width: 0;
+}
+
+.transactions-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 17px 14px;
+    border-bottom: 1px solid $color-border-subtle;
+    white-space: nowrap;
+  }
+
+  th {
+    color: $color-text-secondary;
+    background: $color-background;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  td {
+    color: $color-text;
+    font-size: 12px;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: $color-background;
+  }
+
+  th:last-child,
+  td:last-child {
+    text-align: right;
+  }
+}
+
+.amount-column {
+  text-align: right;
+  font-weight: 700;
+}
+
+// Tipos de transação
+
+.transaction-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: $radius-full;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.transaction-income {
+  color: $color-success;
+  background: $color-success-soft;
+}
+
+.transaction-expense {
+  color: $color-danger;
+  background: $color-danger-soft;
+}
+
+// Ações da tabela
+
+.transaction-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.transactions-page {
+  .transaction-edit-button,
+  .transaction-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: $radius-sm;
+    font-size: 12px;
+    font-weight: 650;
+    transition:
+      color $transition-fast,
+      background $transition-fast,
+      border-color $transition-fast;
+  }
+
+  .transaction-edit-button {
+    color: $color-primary;
+    background: $color-primary-soft;
+    border-color: rgba($color-primary, 0.15);
+
+    &:hover:not(:disabled) {
+      color: $color-white;
+      background: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  .transaction-delete-button {
+    color: $color-danger;
+    background: $color-danger-soft;
+    border-color: $color-danger-border;
+
+    &:hover:not(:disabled) {
+      color: $color-white;
+      background: $color-danger;
+      border-color: $color-danger;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+}
+
+// Estados da página
+
+.transactions-feedback {
+  padding: 36px 20px;
+  color: $color-text-secondary;
+  font-size: 13px;
+  text-align: center;
+}
+
+.transactions-error {
+  color: $color-danger;
+  background: $color-danger-soft;
+  border-radius: $radius-md;
+}
+
+// Paginação
+
+.transactions-pagination {
+  @include flex-between(16px);
+
+  padding-top: 20px;
+  border-top: 1px solid $color-border;
+
+  span {
+    color: $color-text-secondary;
+    font-size: 12px;
+  }
+
+  div {
+    display: flex;
+    gap: 8px;
+  }
+
+  button {
+    min-height: 36px;
+    padding: 0 14px;
+    color: $color-text;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+  }
+}
+
+// Modal
+
+.transaction-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba($color-sidebar, 0.58);
+}
+
+.transaction-form-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-auth;
+}
+
+// Formulário
+
+.transaction-form {
+  padding: 28px;
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+}
+
+.transaction-form-heading {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid $color-border;
+
+  h2 {
+    margin: 0 0 8px;
+    color: $color-text;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.transaction-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 20px;
+  margin-top: 8px;
+  border-top: 1px solid $color-border;
+}
+
+.transaction-cancel-button {
+  min-height: 44px;
+  padding: 0 18px;
+  color: $color-text-secondary;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-background;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.transaction-submit-button {
+  @include button-base;
+
+  padding-inline: 20px;
+}
+
+// Responsividade
+
+@include respond-to(tablet) {
+  .transactions-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include respond-to(mobile) {
+  .transactions-page {
+    gap: 20px;
+  }
+
+  .page-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .transactions-new-button {
+    width: 100%;
+  }
+
+  .transactions-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .transactions-filter-actions {
+    button {
+      flex: 1;
+    }
+  }
+
+  .transactions-section {
+    padding: 20px 14px;
+  }
+
+  .transactions-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .transactions-table {
+    th,
+    td {
+      padding: 14px 10px;
+    }
+  }
+
+  .transaction-row-actions {
+    justify-content: flex-start;
+  }
+
+  .transaction-form-overlay {
+    align-items: flex-start;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .transaction-form-modal {
+    max-height: none;
+    margin: auto 0;
+  }
+
+  .transaction-form {
+    padding: 22px 18px;
+  }
+
+  .transaction-form-actions {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}

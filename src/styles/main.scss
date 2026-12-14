@@ -1,0 +1,26 @@
+// 1. Estilos globais
+@use "./global";
+
+// 2. Componentes compartilhados
+@use "./forms";
+
+// 3. Páginas de autenticação
+@use "./auth";
+
+// 4. Estrutura principal da aplicação
+@use "./layout";
+
+// 5. Dashboard
+@use "./dashboard";
+
+// 6. Transação
+@use "./transactions";
+
+// 7. Categorias
+@use "./categories";
+
+// 8. Componente de confirmação de ações
+
+@use "./dialogs";
+
+@use "./toast";

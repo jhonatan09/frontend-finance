@@ -1,0 +1,94 @@
+@use "./variables" as *;
+
+// ========================================
+// FLEXBOX
+// ========================================
+
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+}
+
+@mixin flex-between($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap;
+}
+
+// ========================================
+// SUPERFÍCIES
+// ========================================
+
+@mixin surface-card(
+  $padding: 24px,
+  $radius: $radius-md,
+  $shadow: $shadow-card
+) {
+  padding: $padding;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+// ========================================
+// BOTÕES
+// ========================================
+
+@mixin button-base(
+  $background: $color-primary,
+  $foreground: $color-white,
+  $hover-background: $color-primary-dark
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  color: $foreground;
+  background: $background;
+  border: 0;
+  border-radius: $radius-md;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $hover-background;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+// ========================================
+// ACESSIBILIDADE
+// ========================================
+
+@mixin focus-ring($color: $color-primary) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}
+
+// ========================================
+// RESPONSIVIDADE
+// ========================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (max-width: $breakpoint-tablet) {
+      @content;
+    }
+  } @else if $breakpoint == mobile {
+    @media (max-width: $breakpoint-mobile) {
+      @content;
+    }
+  } @else {
+    @warn 'Breakpoint desconhecido: #{$breakpoint}';
+  }
+}

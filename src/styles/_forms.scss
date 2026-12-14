@@ -1,0 +1,51 @@
+@use "./variables" as *;
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  label {
+    color: $color-text;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    color: $color-text;
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm + 2px;
+    font-size: 14px;
+    transition:
+      border-color $transition-fast,
+      box-shadow $transition-fast;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+      outline: none;
+    }
+  }
+}
+
+.form-error {
+  margin-bottom: 18px;
+  padding: 12px;
+  color: $color-danger;
+  background: $color-danger-soft;
+  border: 1px solid $color-danger-border;
+  border-radius: $radius-sm + 2px;
+  font-size: 13px;
+  line-height: 1.5;
+}
