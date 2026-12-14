@@ -237,6 +237,7 @@ export function Transactions() {
                         aria-labelledby="transaction-form-title"
                     >
                         <TransactionForm
+                            key={editingTransaction?.id ?? 'new'}
                             categories={categories}
                             transaction={editingTransaction}
                             isSubmitting={isSubmitting}

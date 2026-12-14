@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 import type { Category } from '../../types/category';
 
@@ -28,12 +28,6 @@ export function CategoryForm({
         category?.description ?? '',
     );
     const [validationError, setValidationError] = useState('');
-
-    useEffect(() => {
-        setName(category?.name ?? '');
-        setDescription(category?.description ?? '');
-        setValidationError('');
-    }, [category]);
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();

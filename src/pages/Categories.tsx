@@ -274,6 +274,7 @@ export function Categories() {
                         aria-labelledby="category-form-title"
                     >
                         <CategoryForm
+                            key={editingCategory?.id ?? 'new'}
                             category={editingCategory}
                             isSubmitting={isSubmitting}
                             error={formError}

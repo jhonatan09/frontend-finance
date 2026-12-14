@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 import type { Category } from '../../types/category';
 import type {
@@ -27,6 +27,7 @@ interface TransactionFormValues {
 
 function getTodayDate(): string {
     const today = new Date();
+
     const localDate = new Date(
         today.getTime() - today.getTimezoneOffset() * 60000,
     );
@@ -59,11 +60,6 @@ export function TransactionForm({
     );
 
     const [validationError, setValidationError] = useState('');
-
-    useEffect(() => {
-        setFormData(getInitialValues(transaction));
-        setValidationError('');
-    }, [transaction]);
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -104,6 +100,7 @@ export function TransactionForm({
         <form className="transaction-form" onSubmit={handleSubmit}>
             <div className="transaction-form-heading">
                 <h2>{transaction ? 'Editar transação' : 'Nova transação'}</h2>
+
                 <p>
                     {transaction
                         ? 'Atualize as informações da transação.'
@@ -113,6 +110,7 @@ export function TransactionForm({
 
             <div className="form-group">
                 <label htmlFor="transaction-description">Descrição</label>
+
                 <input
                     id="transaction-description"
                     type="text"
@@ -130,6 +128,7 @@ export function TransactionForm({
 
             <div className="form-group">
                 <label htmlFor="transaction-amount">Valor (R$)</label>
+
                 <input
                     id="transaction-amount"
                     type="number"
@@ -149,6 +148,7 @@ export function TransactionForm({
 
             <div className="form-group">
                 <label htmlFor="transaction-category">Categoria</label>
+
                 <select
                     id="transaction-category"
                     value={formData.categoryId}
@@ -172,6 +172,7 @@ export function TransactionForm({
 
             <div className="form-group">
                 <label htmlFor="transaction-date">Data</label>
+
                 <input
                     id="transaction-date"
                     type="date"
@@ -188,6 +189,7 @@ export function TransactionForm({
 
             <div className="form-group">
                 <label htmlFor="transaction-type">Tipo de transação</label>
+
                 <select
                     id="transaction-type"
                     value={formData.type}

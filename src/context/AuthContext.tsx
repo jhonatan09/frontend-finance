@@ -1,11 +1,9 @@
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState,
-} from 'react';
+
+import { useState } from 'react';
 
 import type { ReactNode } from 'react';
+
+import { AuthContext } from './auth-context';
 
 import api, { TOKEN_STORAGE_KEY } from '../services/api';
 
@@ -18,43 +16,53 @@ import type {
 
 const USER_STORAGE_KEY = 'finance_user';
 
-interface AuthContextData {
-    user: User | null;
-    isAuthenticated: boolean;
-    isLoading: boolean;
-    login: (credentials: LoginCredentials) => Promise<void>;
-    register: (data: RegisterData) => Promise<User>;
-    logout: () => void;
-}
-
 interface AuthProviderProps {
     children: ReactNode;
 }
 
-const AuthContext = createContext<AuthContextData | undefined>(undefined);
+function isStoredUser(value: unknown): value is User {
+    if (typeof value !== 'object' || value === null) {
+        return false;
+    }
+
+    const user = value as Record<string, unknown>;
+
+    return (
+        typeof user.id === 'string' &&
+        typeof user.name === 'string' &&
+        typeof user.email === 'string'
+    );
+}
+
+function getInitialUser(): User | null {
+    const storedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
+    const storedUser = localStorage.getItem(USER_STORAGE_KEY);
+
+    if (!storedToken || !storedUser) {
+        localStorage.removeItem(TOKEN_STORAGE_KEY);
+        localStorage.removeItem(USER_STORAGE_KEY);
+
+        return null;
+    }
+
+    try {
+        const parsedUser: unknown = JSON.parse(storedUser);
+
+        if (isStoredUser(parsedUser)) {
+            return parsedUser;
+        }
+    } catch {
+        // Dados armazenados inválidos serão removidos abaixo.
+    }
+
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    localStorage.removeItem(USER_STORAGE_KEY);
+
+    return null;
+}
 
 export function AuthProvider({ children }: AuthProviderProps) {
-    const [user, setUser] = useState<User | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
-        const storedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
-        const storedUser = localStorage.getItem(USER_STORAGE_KEY);
-
-        if (storedToken && storedUser) {
-            try {
-                setUser(JSON.parse(storedUser) as User);
-            } catch {
-                localStorage.removeItem(TOKEN_STORAGE_KEY);
-                localStorage.removeItem(USER_STORAGE_KEY);
-            }
-        } else {
-            localStorage.removeItem(TOKEN_STORAGE_KEY);
-            localStorage.removeItem(USER_STORAGE_KEY);
-        }
-
-        setIsLoading(false);
-    }, []);
+    const [user, setUser] = useState<User | null>(getInitialUser);
 
     async function login(credentials: LoginCredentials): Promise<void> {
         const response = await api.post<AuthResponse>(
@@ -65,6 +73,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         const { access_token, user: authenticatedUser } = response.data;
 
         localStorage.setItem(TOKEN_STORAGE_KEY, access_token);
+
         localStorage.setItem(
             USER_STORAGE_KEY,
             JSON.stringify(authenticatedUser),
@@ -91,7 +100,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
             value={{
                 user,
                 isAuthenticated: !!user,
-                isLoading,
+                isLoading: false,
                 login,
                 register,
                 logout,
@@ -100,14 +109,4 @@ export function AuthProvider({ children }: AuthProviderProps) {
             {children}
         </AuthContext.Provider>
     );
-}
-
-export function useAuth(): AuthContextData {
-    const context = useContext(AuthContext);
-
-    if (!context) {
-        throw new Error('useAuth deve ser utilizado dentro de AuthProvider.');
-    }
-
-    return context;
 }
